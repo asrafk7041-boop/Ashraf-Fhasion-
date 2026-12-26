@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111"><title>ASRAF FASHION</title>
+<style>
+:root{--black:#111;--cream:#f6f4ef;--gold:#c5a16b;--line:#e6e1d8;--muted:#777}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--black);font-family:Arial,sans-serif}
+header{background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line)}
+.bar{max-width:1160px;margin:auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:2.8px;font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#777;margin-top:4px}
+nav{display:flex;gap:18px}nav a{color:#111;text-decoration:none;font-size:12px;font-weight:bold}
+button,.button{border:0;background:#111;color:white;padding:12px 16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.gold{background:var(--gold);color:#111}.outline{background:white;color:#111;border:1px solid var(--line)}
+main{max-width:1160px;margin:auto;padding:0 18px}.hero{margin:20px 0;background:linear-gradient(90deg,#111e,#1113),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85') center/cover;min-height:390px;display:flex;align-items:center;padding:clamp(25px,7vw,75px);color:white}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(40px,7vw,70px);line-height:.95;margin:14px 0;max-width:560px}.hero p{max-width:430px;line-height:1.6;color:#eee}
+section{padding:35px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:15px}.head h2{margin:8px 0;font-size:28px}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.tile{min-height:170px;background:#ded8cc;padding:25px;display:flex;flex-direction:column;justify-content:end}.tile:nth-child(2){background:#d1c7ba}.tile h3{font-size:25px;margin:0 0 8px}
+.panel{background:#fff;border:1px solid var(--line);padding:20px;margin:18px 0}.empty{text-align:center;padding:45px 15px;background:#fff;border:1px solid var(--line)}.empty strong{display:block;font-size:19px;margin:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product{background:white;border:1px solid var(--line)}.product img{width:100%;aspect-ratio:4/4.6;object-fit:cover;background:#eee}.product div{padding:13px}.product h3{font-size:14px;margin:4px 0 8px}.price{font-weight:800}
+footer{background:#111;color:#ddd;text-align:center;padding:30px 18px;font-size:12px;line-height:2;margin-top:45px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.dialog{background:white;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px}.dialog h2{margin-top:0}.field{display:block;font-size:12px;font-weight:bold;margin:13px 0}.field input,.field textarea,.field select{display:block;width:100%;padding:12px;border:1px solid #ddd;margin-top:6px;font:inherit}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.status{font-size:12px;color:#5c6f50;background:#edf3e9;padding:10px}.notice{font-size:12px;background:#fff6e5;padding:12px;line-height:1.5}
+@media(max-width:700px){nav{gap:10px}nav a{font-size:10px}.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:330px}.tiles{grid-template-columns:1fr}.brand{font-size:17px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand">ASRAF FASHION<small>WEAR YOUR STYLE</small></div>
+<nav><a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#about">ABOUT</a></nav>
+<div class="actions"><button class="outline" onclick="show('account')">ACCOUNT</button><button class="gold" onclick="show('cart')">BAG <span id="bagCount">0</span></button></div></div></header>
+<main id="home">
+<div class="hero"><div><div class="kicker">MEN • WOMEN • EVERYDAY STYLE</div><h1>FASHION THAT<br>FEELS LIKE YOU.</h1><p>Discover your next favourite look. A fresh fashion destination is coming together.</p><a class="button gold" href="#collections">EXPLORE COLLECTIONS</a></div></div>
+<section id="collections"><div class="head"><div><div class="kicker">THE STORE</div><h2>Shop by collection</h2><div class="muted">Men's and Women's fashion, all in one place.</div></div></div>
+<div class="tiles"><div class="tile"><h3>MEN'S COLLECTION</h3><span class="muted">Everyday essentials & streetwear</span></div><div class="tile"><h3>WOMEN'S COLLECTION</h3><span class="muted">Modern looks & timeless styles</span></div></div>
+<div class="head" style="margin-top:32px"><div><h2>Featured products</h2><div class="muted">Products will appear here when the store owner adds them.</div></div></div>
+<div id="products" class="grid"></div>
+<div id="emptyProducts" class="empty"><div class="kicker">COMING SOON</div><strong>Our collection is being prepared.</strong><span class="muted">The shop layout is ready. Products can be added from the store admin area.</span></div>
+</section>
+<section id="about"><div class="panel"><div class="kicker">ASRAF FASHION</div><h2>Style made simple.</h2><p class="muted">A new online fashion store for Men and Women. Browse products, add favourites to your bag and place an order from your phone. Cash on Delivery and online payment are planned checkout options.</p></div></section>
+</main>
+<footer>ASRAF FASHION · MEN & WOMEN<br>WhatsApp: +91 81738 32648<br><span style="color:#999">Online store preview</span></footer>
+
+<div class="modal" id="cart"><div class="dialog"><div class="head"><h2>Your bag</h2><button class="outline" onclick="hide('cart')">CLOSE</button></div><div id="cartBody"></div><div id="cartTotal"></div><button onclick="checkout()" style="width:100%;margin-top:14px">CONTINUE TO CHECKOUT</button></div></div>
+<div class="modal" id="account"><div class="dialog"><div class="head"><h2>Customer account</h2><button class="outline" onclick="hide('account')">CLOSE</button></div><p class="muted">Customer sign-in and order history will be enabled when the secure online backend is connected.</p><label class="field">Mobile number<input placeholder="10-digit mobile number" inputmode="tel"></label><button class="outline" onclick="alert('Account registration becomes active after deployment setup.')">CONTINUE</button></div></div>
+<div class="modal" id="checkout"><div class="dialog"><div class="head"><h2>Checkout</h2><button class="outline" onclick="hide('checkout')">CLOSE</button></div><form id="orderForm"><label class="field">Full name<input name="name" required></label><label class="field">Mobile number<input name="phone" required pattern="[0-9]{10}" inputmode="numeric"></label><label class="field">Delivery address<textarea name="address" required rows="3"></textarea></label><label class="field">Payment method<select name="payment"><option>Cash on Delivery</option><option>Online Payment (not activated yet)</option></select></label><div class="notice">This preview does not yet save orders to a central database or collect online payments. Connect hosting, database and a payment provider before public launch.</div><button style="width:100%">SEND ORDER REQUEST</button></form></div></div>
+<script>
+let cart=[],products=[];
+function show(id){if(id==='cart')drawCart();document.getElementById(id).style.display='flex'}function hide(id){document.getElementById(id).style.display='none'}
+async function loadProducts(){try{let r=await fetch('/api/products');if(r.ok)products=await r.json()}catch(e){};let box=document.getElementById('products');if(products.length){document.getElementById('emptyProducts').classList.add('hidden');box.innerHTML=products.map(p=>`<article class="product"><img src="${p.image||'https://placehold.co/600x700?text=ASRAF+FASHION'}"><div><div class="muted">${p.category||'FASHION'}</div><h3>${esc(p.name)}</h3><div class="price">₹${Number(p.price).toLocaleString('en-IN')}</div><div class="muted">Sizes: ${esc(p.sizes||'Ask us')}</div><button onclick="add(${p.id})" style="width:100%;margin-top:10px">ADD TO BAG</button></div></article>`).join('')}else{document.getElementById('emptyProducts').classList.remove('hidden')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function add(id){let p=products.find(x=>x.id===id);let x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,qty:1});document.getElementById('bagCount').textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function drawCart(){let b=document.getElementById('cartBody');if(!cart.length){b.innerHTML='<div class="empty">Your bag is empty.</div>';document.getElementById('cartTotal').textContent='';return}b.innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="row"><span>${esc(p.name)} × ${x.qty}</span><b>₹${p.price*x.qty}</b></div>`}).join('');document.getElementById('cartTotal').innerHTML='<h3 style="text-align:right">Total: ₹'+cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0)+'</h3>'}
+function checkout(){if(!cart.length){alert('Your bag is empty');return}hide('cart');show('checkout')}
+document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();let fd=new FormData(e.target);let order={customer:Object.fromEntries(fd),items:cart.map(x=>({product_id:x.id,quantity:x.qty})),payment:fd.get('payment')};try{let r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});let d=await r.json();if(!r.ok)throw Error(d.error||'Order failed');alert('Order request received. Order number: '+d.orderId);cart=[];document.getElementById('bagCount').textContent='0';hide('checkout');e.target.reset()}catch(err){alert('Order system is not connected yet. Please try again after the store is fully launched.')}})
+loadProducts();
+</script></body></html>
